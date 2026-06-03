@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <style>
+        * {
+            margin: 10;
+            padding: 10;
+            box-sizing: border-box;
+        }
+        #navbar {
+            background-color: rgb(133, 133, 230);
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+        }
+        #Welcome {
+            font-size: 20px;
+            text-align: center;
+            background-color: rgb(176, 176, 228);
+            color: white;
+            padding: 20px;
+        }
+        .highlight {
+            text-align: center;
+            background-color: rgb(197, 197, 147);
+        }
+        table{
+            margin: auto;
+            border-spacing: 15px;
+        }
+        .image{
+            width: 250px;
+            border: 3px solid rgb(26, 25, 25);
+            align-items:flex-start;
+        }
+        form{
+            margin: auto;
+            text-align: center;
+            background-color: rgb(171, 171, 188);
+            padding: 20px;
+            width: 400px;
+            
+        }
+        footer{
+            background: rgb(92, 88, 88);
+            color: white;
+            text-align: center;
+            padding: 5px;
+        }
+    </style>
+    <script>
+
+    function showMessage() {
+
+    document.getElementById("result").value =
+        "Registration Successful";
+
+}
+    function validate(){
+        let num= document.getElementById("phn").value;
+        if(num.length!=10){
+            alert("Phn number must contain 10 digits");
+        }
+    }
+    function showFee(){
+        let event = document.getElementById("event").value;
+        document.getElementById("fee").innerHTML="Fee : ₹400";
+    }
+    function confirm(){
+        let name=document.getElementById("name").value;
+        let mail = document.getElementById("email").value;
+        let phn = document.getElementById("phn").value;
+        if(name.length!=0 && mail.length!=0 && phn.length!=0){
+            alert("Registration successful");
+        }
+        else{
+            alert("Enter all details");
+        }
+    }
+    function enlarge(img){
+        
+        <!-- let image=document.getElementsByClassName("image").value -->
+        img.style.width="400px";
+    }
+    function count(){
+        let txt = document.getElementById("feedback").value;
+        document.getElementById("char").innerHTML="characters:"+txt.length;
+    
+    }
+    function vdReady(){
+        document.getElementById("status").innerHTML="Video ready to play";
+    }
+    window.onbeforeunload=function (){
+        return "Are you sure you want to leave ?"
+    };
+    function savePreference(){
+        let selected = document.getElementById("event").value;
+        localStorage.setItem(
+            "SelectedEvent",selected
+        );
+    }
+    function loadPreference(){
+        let saved= localStorage.getItem("SelectedEvent");
+        if(saved){
+            document.getElementById("event").value=saved;
+        }
+    }
+    function clearData(){
+        localStorage.clear();
+        sessionStorage.clear();
+        alert("Preferences cleared");
+    }
+    window.onload=loadPreference;
+    function findLocation(){
+        navigator.geolocation.getCurrentPosition(
+            showPosition,
+            showError,{
+                enableHighAccuracy:true,
+                timeout:5000,
+                maximumAge:0
+            }
+        );
+    }
+    function showPosition(position){
+        document.getElementById("location").innerHTML="Latitude: " + position.coords.latitude 
+        + "<br> Longitude: "+ position.coords.longitude;
+    }
+    function showError(error){
+        switch(error.code){
+            case error.PERMISSION_DENIED: 
+                    alert("Permission Denied");
+                    break;
+            case error.TIMEOUT:
+                    alert("Location requested timed out");
+                    break;
+            default:
+                    alert("Unknown Error");
+        }
+    }
+
+</script>
+</head>
+<body>
+    <!--Navigation -->
+    <nav id = "navbar">
+        <a href = "#home">Home</a>
+        <a href = "#events">Events</a>
+        <a href = "#contact">Contact</a>
+    </nav>
+    <!--Main-->
+    <section id="home">
+    <div id="Welcome">
+        Welcome back !
+        <span style="color:red;font-weight:bold;"> 
+            Special offer today
+        </span>
+    </div>
+    <p class="highlight">
+        Event registrations are open now. Don't miss out on the fun!
+    </p>
+    </section>
+    <section id="events">
+    <h3>Upcoming Events</h3>
+    <table border="1">
+        <tr>
+            <td>
+                <img src="assets/image1.jpg" alt="kathakali event" title="kathakali"   class="image" ondblclick="enlarge(this)">
+            </td>
+            <td>
+                <img src="assets/images.jpg" alt="corporate event" title="corporate"   class="image" ondblclick="enlarge(this)">
+            </td>
+            <td>
+                <img src="assets/images (1).jpg" alt="food festival" title="food festival"   class="image" ondblclick="enlarge(this)">
+            </td>
+        </tr>
+        <tr>
+            <td>Kathakali Performance</td>
+            <td>Corporate Networking</td>
+            <td>Food Festival</td>
+        </tr>
+        <tr>
+            <td>
+                <img src="assets/images (2).jpg" alt="rangoli event" title="rangoli"    class="image" ondblclick="enlarge(this)"> 
+            </td>
+            <td>
+                <img src="assets/images (3).jpg" alt="Amusement Park" title="Amusement Park"   class="image" ondblclick="enlarge(this)">
+            </td>
+            <td>
+                <img src="assets/images (4).jpg" alt="music concert" title="music concert"   class="image" ondblclick="enlarge(this)">
+            </td>
+        </tr>
+        <tr>
+            <td>Rangoli Workshop</td>
+            <td>Amusement Park</td>
+            <td>Music Concert</td>
+        </tr>
+    </table>
+    
+    <h3 style="text-align: center;">Register now for exciting events!</h3>
+    <form onsubmit="showMessage(); return false;">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="enter ur name" required><br><br>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="enter ur email" required><br><br>
+        <label for="phone">Phone number:</label>
+        <input type="text" id="phn" name="phone" placeholder="enter ur phn number" onblur="validate()"> <br><br>
+        <label for="date">Date:</label>
+        <input type="date" id="date" name="date" required><br><br>
+        <label for="event">Event:</label>
+        <select id="event" name="event"  onchange="showFee(); savePreference();"  required>
+            <option value="">Select an event</option>
+            <option value="kathakali">Kathakali Performance</option>
+            <option value="corporate">Corporate Networking</option>
+            <option value="food">Food Festival</option>
+            <option value="rangoli">Rangoli Workshop</option>
+            <option value="amusement">Amusement Park</option>
+            <option value="music">Music Concert</option>
+        </select><br>
+        <p id="fee"></p>
+        <label for="feedback">Feedback:</label>
+        <textarea id="feedback" onkeyup="count()"></textarea> <br> <br>
+        <p id="char"></p> <br>
+        <input type="submit" value="Register" id="sub"  onclick="confirm()">
+    </form>
+    <br>
+    <br>
+    <h3>Event Promo Video </h3>
+    <video width="400" controls oncanplay="vdReady()">
+        <source src="assets/vd.mp4" type="video/mp4">
+    </video>
+    <p id="status"></p>
+    <button onclick="findLocation()">Find Nearby Events</button>
+    <p id="location"></p>
+    </section>
+    <!--Footer-->
+    <section id="contact">
+        <footer>
+            <p>Local Community Event Portal</p>
+        </footer>
+    </section>
+</body>
+</html>
